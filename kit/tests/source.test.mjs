@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -55,4 +55,27 @@ test('the board checks write access and keeps bug reports local', { timeout: 150
   } finally {
     if (child.kill()) await once(child, 'exit');
   }
+});
+
+test('coverage writes a complete large JSON report through a pipe', t => {
+  const { env } = sandbox(t);
+  const workspace = env.HOME;
+  const script = path.join(workspace, 'scripts', 'coverage.mjs');
+  mkdirSync(path.dirname(script));
+  mkdirSync(path.join(workspace, 'profile'));
+  copyFileSync(path.join(cwd, 'scripts', 'coverage.mjs'), script);
+  const doc = JSON.parse(readFileSync(path.join(cwd, 'kit/templates/profile/coverage.json'), 'utf8'));
+  const [id, area] = Object.entries(doc.areas).find(([, a]) => a.status === 'unknown');
+  area.question = 'Synthetic coverage question. '.repeat(10000);
+  writeFileSync(path.join(workspace, 'profile', 'coverage.json'), JSON.stringify(doc));
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], {env, cwd: workspace, encoding: 'utf8'});
+  const result = run('--json');
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.stdout.length > area.question.length, 'large coverage output was truncated');
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.gaps.find(row => row.id === id)?.question, area.question);
+  const text = run();
+  assert.equal(text.status, 0, text.stderr);
+  assert.match(text.stdout, /^Coverage of what the system knows/);
+  assert.ok(text.stdout.includes(area.question));
 });

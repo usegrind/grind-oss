@@ -114,40 +114,39 @@ const pick = (a) => ({ id: a.id, title: a.title, tier: a.tier, status: a.status,
 
 if (asJson) {
   console.log(JSON.stringify({ today, file: 'profile/coverage.json', built: doc.built, counts, by_tier: byTier, answered, gates: { 1: gate(1), 2: gate(2) }, gaps: gaps.map(pick), stale: stale.map(pick), stale_within_14_days: soon.map(pick), map_drift: drift, problems }, null, 2));
-  process.exit(0);
-}
-
-const out = [];
-const p = (s = '') => out.push(s);
-p(`Coverage of what the system knows, ${today} (profile/coverage.json, built ${doc.built}).`);
-p(`${list.length} areas: ${counts.complete} complete, ${counts.partial} partial, ${counts.unknown} unknown, ${counts.not_applicable} not applicable.`);
-p(`Answered: ${answered.complete_pct}% complete, ${answered.at_least_partial_pct}% at least partly (the auto-submit bar is ${answered.auto_submit_bar_pct}%).`);
-if (weighted) p(`Weighted: ${answered.weighted_pct}% (complete counts 1, partial 0.5, unknown 0).`);
-for (const t of [1, 2, 3]) p(`  Tier ${t}: ${byTier[t].areas} areas, ${byTier[t].complete} complete, ${byTier[t].partial} partial, ${byTier[t].unknown} unknown${byTier[t].not_applicable ? `, ${byTier[t].not_applicable} not applicable` : ''}.`);
-for (const t of [1, 2]) {
-  const g = gate(t);
-  p(`Gate ${t} (${t === 1 ? 'nothing runs' : 'nothing is submitted or sent'} without it): ${g.met ? 'met' : `NOT met, because of ${g.failing.join(', ')}`}.`);
-}
-const show = (a) => {
-  const flag = a.tier <= 2 ? (a.gate_met ? ' (gate still met)' : ' (BLOCKS the gate)') : a.blocks?.length ? ` (would stop: ${a.blocks.join(', ')}, for that item)` : '';
-  p(`  ${a.id.padEnd(3)} ${a.status}${flag}: ${a.title}`);
-  p(`      Ask: ${a.question}`);
-  for (const f of a.follow_ups || []) p(`      Also: ${f}`);
-};
-for (const t of [1, 2, 3]) {
-  const xs = gaps.filter((a) => a.tier === t);
+} else {
+  const out = [];
+  const p = (s = '') => out.push(s);
+  p(`Coverage of what the system knows, ${today} (profile/coverage.json, built ${doc.built}).`);
+  p(`${list.length} areas: ${counts.complete} complete, ${counts.partial} partial, ${counts.unknown} unknown, ${counts.not_applicable} not applicable.`);
+  p(`Answered: ${answered.complete_pct}% complete, ${answered.at_least_partial_pct}% at least partly (the auto-submit bar is ${answered.auto_submit_bar_pct}%).`);
+  if (weighted) p(`Weighted: ${answered.weighted_pct}% (complete counts 1, partial 0.5, unknown 0).`);
+  for (const t of [1, 2, 3]) p(`  Tier ${t}: ${byTier[t].areas} areas, ${byTier[t].complete} complete, ${byTier[t].partial} partial, ${byTier[t].unknown} unknown${byTier[t].not_applicable ? `, ${byTier[t].not_applicable} not applicable` : ''}.`);
+  for (const t of [1, 2]) {
+    const g = gate(t);
+    p(`Gate ${t} (${t === 1 ? 'nothing runs' : 'nothing is submitted or sent'} without it): ${g.met ? 'met' : `NOT met, because of ${g.failing.join(', ')}`}.`);
+  }
+  const show = (a) => {
+    const flag = a.tier <= 2 ? (a.gate_met ? ' (gate still met)' : ' (BLOCKS the gate)') : a.blocks?.length ? ` (would stop: ${a.blocks.join(', ')}, for that item)` : '';
+    p(`  ${a.id.padEnd(3)} ${a.status}${flag}: ${a.title}`);
+    p(`      Ask: ${a.question}`);
+    for (const f of a.follow_ups || []) p(`      Also: ${f}`);
+  };
+  for (const t of [1, 2, 3]) {
+    const xs = gaps.filter((a) => a.tier === t);
+    p();
+    p(`Tier ${t} gaps: ${xs.length || 'none'}`);
+    xs.forEach(show);
+  }
   p();
-  p(`Tier ${t} gaps: ${xs.length || 'none'}`);
-  xs.forEach(show);
+  p(`Stale now: ${stale.length ? '' : 'none'}`);
+  for (const a of stale) p(`  ${a.id.padEnd(3)} since ${a.stale_on} (${nDays(-a.days_left)}): ${a.title}. Last confirmed ${a.last_confirmed}. ${a.review_by === a.stale_on ? a.review_why : a.stale_why}`);
+  p(`Going stale within ${SOON_DAYS} days: ${soon.length ? '' : 'none'}`);
+  for (const a of soon) p(`  ${a.id.padEnd(3)} on ${a.stale_on} (${a.days_left === 0 ? 'today' : `in ${nDays(a.days_left)}`}): ${a.title}. Last confirmed ${a.last_confirmed}. ${a.review_by === a.stale_on ? a.review_why : a.stale_why}`);
+  const later = list.filter((a) => a.review_by && a.stale_on && a.days_left > SOON_DAYS);
+  for (const a of later) p(`  (later) ${a.id} by ${a.stale_on}: ${a.review_why}`);
+  p();
+  p(drift.length ? `Map drift (a file or section the map points to has moved; fix profile/coverage.json):\n${drift.map((d) => `  ${d}`).join('\n')}` : 'Map drift: none (every file and section the map points to exists).');
+  if (problems.length) p(`Shape problems:\n${problems.map((d) => `  ${d}`).join('\n')}`);
+  console.log(out.join('\n'));
 }
-p();
-p(`Stale now: ${stale.length ? '' : 'none'}`);
-for (const a of stale) p(`  ${a.id.padEnd(3)} since ${a.stale_on} (${nDays(-a.days_left)}): ${a.title}. Last confirmed ${a.last_confirmed}. ${a.review_by === a.stale_on ? a.review_why : a.stale_why}`);
-p(`Going stale within ${SOON_DAYS} days: ${soon.length ? '' : 'none'}`);
-for (const a of soon) p(`  ${a.id.padEnd(3)} on ${a.stale_on} (${a.days_left === 0 ? 'today' : `in ${nDays(a.days_left)}`}): ${a.title}. Last confirmed ${a.last_confirmed}. ${a.review_by === a.stale_on ? a.review_why : a.stale_why}`);
-const later = list.filter((a) => a.review_by && a.stale_on && a.days_left > SOON_DAYS);
-for (const a of later) p(`  (later) ${a.id} by ${a.stale_on}: ${a.review_why}`);
-p();
-p(drift.length ? `Map drift (a file or section the map points to has moved; fix profile/coverage.json):\n${drift.map((d) => `  ${d}`).join('\n')}` : 'Map drift: none (every file and section the map points to exists).');
-if (problems.length) p(`Shape problems:\n${problems.map((d) => `  ${d}`).join('\n')}`);
-console.log(out.join('\n'));
