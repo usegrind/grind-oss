@@ -1,6 +1,6 @@
 # Contributing
 
-Start with a fresh source checkout and a fictional workspace. Never use a personal job-search folder for a pull request.
+Start with a fresh source checkout and the [fictional board](README.md#try-grind). The [development guide](docs/development.md) maps changes to tests and explains how to refresh screenshots. Never use a personal job-search folder for a pull request.
 
 1. Report a reproducible problem or propose a change in an issue. For anything sensitive follow [SECURITY.md](SECURITY.md).
 2. Work on a focused branch. Keep prompts, consent checks and data formats compatible. Add a regression test that exercises the changed behavior with synthetic data.

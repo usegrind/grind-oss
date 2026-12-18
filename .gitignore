@@ -53,3 +53,10 @@ __pycache__/
 /.grind/
 *.zip
 /skills/answer-board/answer-board/
+!/docs/screenshots/detail-light.png
+!/docs/screenshots/detail-dark.png
+!/docs/screenshots/search.png
+!/docs/screenshots/brightloom.png
+!/docs/screenshots/practice.png
+!/docs/screenshots/sent.png
+!/docs/screenshots/log.png
