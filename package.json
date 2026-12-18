@@ -41,6 +41,7 @@
     "deck": "node skills/job-applications/scripts/russian-roulette.mjs",
     "russian-roulette": "node skills/job-applications/scripts/russian-roulette.mjs",
     "test": "node --test kit/tests/source.test.mjs skills/answer-board/scripts/tabs.test.mjs && npm run tracks-check && npm run test-persona -- --scan all && node skills/answer-board/scripts/once.test.mjs",
+    "demo": "sh kit/demo/start.sh",
     "board": "node skills/answer-board/scripts/serve.mjs --workspace . --port 18795"
   },
   "devDependencies": {

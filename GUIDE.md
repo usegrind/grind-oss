@@ -1,6 +1,6 @@
 # Grind command guide
 
-Use this guide after [setup](README.md). Start with a fictional workspace and keep approvals on.
+Start with the [fictional board](README.md#try-grind). For your own records, follow [workspace setup](README.md#set-up-your-workspace) in a separate checkout. Keep approvals on.
 
 ## Tracks
 
@@ -17,7 +17,7 @@ A track is a kind of opportunity. You choose one or more in the first session; a
 `npm run tracks-check` checks that every track is complete for its status.
 ## Onboarding and the two-tier gate
 
-The first session is nine questions, asked a few at a time (`ONBOARDING.md` has all of them): your names and contact, what you are going after and what it is called, your documents, where you can legally work, your minimum pay, your hard no's, what must never be said or opened, one piece of writing you were happy with, and how you want to work together. At the end, Claude tells you that runs start only when you ask (see [Manual and scheduled runs](#manual-and-scheduled-runs)).
+The first session is nine questions, asked a few at a time (`ONBOARDING.md` has all of them): your names and contact, what you are going after and what it is called, your documents, where you can legally work, your minimum pay, your hard no's, what must never be said or opened, one piece of writing you were happy with, and how you want to work together. At the end, Claude tells you that runs start only when you ask (see [Manual and scheduled runs](README.md#manual-and-scheduled-runs)).
 
 Then come the set-up questions, asked once (`ONBOARDING.md`, section 1): how the board names you, which spaces you use and their colours, your Claude plan and the hours your Mac is on, which kinds of run you would want, job sites of your own, X bookmark folders, LinkedIn actions, mail reading and, after a plain notice, the speech model for interview practice. They make the board and the run installer yours from the first day, install nothing, and can all be changed later on the board's Settings page.
 
@@ -43,10 +43,12 @@ The gate then decides what may run:
 
 ## Commands
 
-Run from the kit folder. Arguments go after `--`.
+Run from the repository root. Arguments go after `--`.
 
 | Command | What it does |
 | --- | --- |
+| `npm run demo` | Start a fresh fictional board on port 18796. Use `npm run demo -- 18797` for a different port. |
+| `npm run board` | Open the local server for your own workspace on port 18795. |
 | `npm run setup` | Install locked dependencies and Chromium, initialize a blank profile if needed and run the persona test. Skill links are opt-in. |
 | `npm run onboard -- --init` | Makes your blank profile and coverage file |
 | `npm run onboard -- --answers <file.json>` | Records answers (Claude writes the file from what you said) |
@@ -68,8 +70,8 @@ Run from the kit folder. Arguments go after `--`.
 | `npm run lessons` | Ranking lessons adopted, tracked or vetoed (`--list`, `--undo <id>`) |
 | `npm run leads -- --add\|--list\|--set <id> --status <state>\|--due` | The lead list (leads track, clients group) |
 | `npm run speech` (`-- install`) | The speech model for interview practice: what is on this Mac, and the model download, which says what the file is and asks first. `-- remove` deletes it; `-- notice` prints the notice |
-| `npm run bookmarks` (`-- guide`, `add "Folder"`, `remove "Folder"`, `on --accept-risk`, `off`) | X bookmark folders the Bookmark Reader reads ([Manual and scheduled runs](#manual-and-scheduled-runs)) |
-| `npm run sites` (`-- add "Name" <address> --accept-risk`, `on\|off\|remove <id>`) | Job sites of your own that Site Reader reads ([Manual and scheduled runs](#manual-and-scheduled-runs)) |
-| `npm run runs -- plan\|install\|status\|test\|hold <hours>\|release\|uninstall` | Scheduled runs: the guided installer and its uninstaller ([Manual and scheduled runs](#manual-and-scheduled-runs)) |
+| `npm run bookmarks` (`-- guide`, `add "Folder"`, `remove "Folder"`, `on --accept-risk`, `off`) | X bookmark folders the Bookmark Reader reads ([Manual and scheduled runs](README.md#manual-and-scheduled-runs)) |
+| `npm run sites` (`-- add "Name" <address> --accept-risk`, `on\|off\|remove <id>`) | Job sites of your own that Site Reader reads ([Manual and scheduled runs](README.md#manual-and-scheduled-runs)) |
+| `npm run runs -- plan\|install\|status\|test\|hold <hours>\|release\|uninstall` | Scheduled runs: the guided installer and its uninstaller ([Manual and scheduled runs](README.md#manual-and-scheduled-runs)) |
 | `npm run tracks-check` | Checks every track folder |
 | `npm run test-persona` | The sealed persona test |
