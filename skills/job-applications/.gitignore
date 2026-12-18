@@ -1,0 +1,5 @@
+# Per-machine pointers to people's workspaces (names, paths, addresses). Copy workspaces.example.md.
+workspaces.md
+node_modules/
+__pycache__/
+.DS_Store

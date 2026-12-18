@@ -1,0 +1,4 @@
+{
+  "about": "Companies that moved to a new website. For logos only, fetch-logos.mjs looks on the new site (the same-site rule is checked against the new domain) and saves the logo under the old domain. Add a pair only after the person confirms it on the board.",
+  "domains": {}
+}

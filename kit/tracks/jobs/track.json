@@ -1,0 +1,15 @@
+{
+  "id": "jobs",
+  "name": "Jobs",
+  "status": "ready",
+  "opportunity_word": "role",
+  "money_unit": "salary, or an hourly or daily rate, in the currency the person chose (D8)",
+  "time_model": { "kind": "freshness", "days": 28 },
+  "outcome_states": ["found", "vetted", "drafted", "applied", "replied", "screen", "interview", "offer", "rejected", "withdrawn", "closed"],
+  "adds_areas": [],
+  "blocking_areas": ["A1", "A2", "A3", "B1", "D1", "D7", "C1", "C2", "C4", "D2", "D4", "D5", "D8", "D9", "J1"],
+  "gates": { "search": "tier1", "draft": "tier1", "submit": "tier2", "auto-submit": "tier2 + 50% + safety-critical + standing permission" },
+  "documents": "documents.md",
+  "run_prompt": "run-prompt.md",
+  "uses": ["skills/job-applications (find-jobs, discover, same-role, knockout-check, ats-check, voice-check, review, intake, russian-roulette)", "skills/learning-loop (preflight)", "skills/adaptive-voice", "skills/interview-skill"]
+}

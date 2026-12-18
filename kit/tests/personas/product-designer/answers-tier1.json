@@ -1,0 +1,12 @@
+{
+  "confirmed_by": "Ines Valcarce",
+  "tracks": ["jobs"],
+  "answers": {
+    "A1": { "status": "complete", "values": { "document_name": "Ines Valcarce", "preferred_name": "Ines", "pronouns": "she/her" } },
+    "A2": { "status": "complete", "values": { "email": "ines.valcarce.k7q2@example.com", "phone": "+351 000 000 000", "street_address": "only when a form requires it; ask" } },
+    "A3": { "status": "complete", "values": { "city": "Porto", "country": "Portugal", "time_zone": "Europe/Lisbon", "moving_soon": "no" } },
+    "B1": { "status": "complete", "values": { "tracks": ["jobs"] } },
+    "D1": { "status": "complete", "values": { "field": "product design", "titles": ["product designer", "senior product designer", "ux designer"] } },
+    "D7": { "status": "complete", "values": { "work_rights": ["Portugal", "European Union"], "visas": "none; EU citizen", "needs_sponsorship": "UK, US" } }
+  }
+}

@@ -1,0 +1,1 @@
+{ "_about": "The jobs track adds no areas of its own: every area it needs is in kit/onboarding/areas.json. These are the ones it asks first, in this order.", "ask_first": ["D1", "D7", "D8", "D2", "D4", "D5", "C1", "C2", "D6", "B3", "D9", "E5"] }

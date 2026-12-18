@@ -1,0 +1,26 @@
+{
+  "_about": "The first session: nine questions, the minimum to start safely in manual mode with every send approved. Asked in this order, a few at a time, never as one wall. Each covers the areas listed; anything not answered stays unknown and the gate holds the actions it blocks. Track add-ons are asked only when that track, or that group of leads, is chosen in question 2. A chosen group is recorded beside the track as leads:<group> (for example leads and leads:clients).",
+  "questions": [
+    { "n": 1, "ask": "The name on your documents, the email to send from, and where you live.", "areas": ["A1", "A2", "A3"], "tier_needed": 1 },
+    { "n": 2, "ask": "What are you going after (a job, leads, a grant, a scholarship, a hackathon), and what is that work called, including its other names? If leads: which kinds (clients, investors and funding, collaborations, speaking and events, press, mentoring, community notes, meeting invites)?", "areas": ["B1", "B3", "D1"], "tier_needed": 1 },
+    { "n": 3, "ask": "Your documents: drop your CV and anything else (certificates, past letters or proposals, a portfolio). Facts, the timeline, credentials and proof seeds are read from them, and you confirm each one.", "areas": ["C2", "C3", "C6", "C7", "E3"], "tier_needed": 2 },
+    { "n": 4, "ask": "Where can you legally work today, and do you hold any visas? What does each allow?", "areas": ["D7", "D6"], "tier_needed": 1 },
+    { "n": 5, "ask": "Your minimum: one figure, with its currency and unit (per hour, day, month, year or project).", "areas": ["D8"], "tier_needed": 2 },
+    { "n": 6, "ask": "Hard no's: industries, countries or regions, organisations, and work that sounds close but is not yours.", "areas": ["D2", "D4", "D5", "D10"], "tier_needed": 2 },
+    { "n": 7, "ask": "Never say, never open: anything that must never appear in what is sent, and any folders or accounts that are off limits.", "areas": ["C4", "F5"], "tier_needed": 2 },
+    { "n": 8, "ask": "One piece of writing you sent and were happy with.", "areas": ["E6", "E3"], "tier_needed": 3 },
+    { "n": 9, "ask": "How to work with you: confirm that you approve every send for now, which accounts may be used, and how many questions a day suits you.", "areas": ["J1", "J6", "J7"], "tier_needed": 2 }
+  ],
+  "notices": [
+    { "id": "scheduled_runs", "when": "at the end of the first session, after question 9", "tell": "Runs start only when you ask. The kit can also run on a timer (scheduled runs), but that means background jobs on your Mac that start a run at set times, with permissions you grant (disk access to this folder, control of your browser, notifications) and a Mac left awake and signed in. Nothing like that is installed now, and it never will be unless you install it yourself later with the guided installer (npm run runs -- install), which asks before it installs anything. See ONBOARDING.md, \"Scheduled runs\".", "records": "profile/config.json scheduled.told (the date the person was told)" }
+  ],
+  "setup": "After question 9 and the notice, the set-up questions in kit/onboarding/setup.json are asked once, a few at a time: how the board names the person, the spaces and their colours, lead groups, the Claude plan and hours, which kinds of run they would want, job sites of their own, X bookmark folders, LinkedIn actions and mail reading. Last, the speech model for interview practice: a standard part of Grind, fetched after its plain notice is read (what it is, that it is data and not a program, that nothing leaves the Mac, how to stop or remove it) unless the person says no. They are choices, not areas: the gate never waits for them, and the board's Settings page changes any of them later.",
+  "track_add_ons": {
+    "leads:clients": ["G4"],
+    "leads:investors": ["G5"],
+    "grants": ["G6", "C9"],
+    "scholarships": ["G6", "C9"],
+    "hackathons": []
+  },
+  "after_first_run": "The coverage file then drives every later question: blocking questions when a run needs one, a drip at the pace the person chose, one question after an outcome, and a one-line reconfirmation when a volatile area goes stale."
+}

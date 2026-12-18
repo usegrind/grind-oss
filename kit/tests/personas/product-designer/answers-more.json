@@ -1,0 +1,31 @@
+{
+  "confirmed_by": "Ines Valcarce",
+  "answers": {
+    "A4": { "status": "complete", "values": { "languages": "Portuguese (native), English (fluent), Spanish (working)" } },
+    "A5": { "status": "complete", "values": { "portfolio": "https://portfolio.example.com/ines", "first": "portfolio" } },
+    "B2": { "status": "complete", "text": "Within three months; a senior role at a product company." },
+    "B3": { "status": "complete", "values": { "engagement": "full-time" } },
+    "C7": { "status": "complete", "text": "Onboarding redesign at Lumen Ledger: activation 31% to 44%." },
+    "C8": { "status": "complete", "values": { "public": "portfolio", "private_link": "case study PDFs", "never": "NDA client work" } },
+    "C9": { "status": "complete", "text": "Ask me each time before giving referee details." },
+    "D3": { "status": "complete", "values": { "level": "senior", "stretch": "lead roles that ask up to 8 years" } },
+    "D6": { "status": "complete", "values": { "mode": "remote or hybrid in Porto", "relocate": "within the EU" } },
+    "D10": { "status": "complete", "values": { "wish_list": "product companies in fintech and logistics", "avoid": "none" } },
+    "D11": { "status": "complete", "values": { "most_important": "the work itself" } },
+    "E1": { "status": "complete", "values": { "families": "one CV for senior product designer roles; lead roles get the full-length CV and stay out of the test", "versions": "one page, and full length with impact", "test": "on: 2 one-page and 3 full-length in every five", "cv": { "families": [{ "id": "general", "for": "senior product designer roles", "group": "test" }, { "id": "lead", "for": "lead and head of design roles", "group": "fixed" }], "versions": [{ "id": "A", "name": "one page", "variant": "{family}-1p" }, { "id": "B", "name": "full length with impact", "variant": "{family}-impact" }], "default_version": "B", "test": { "enabled": true, "deck": { "A": 2, "B": 3 }, "fixed_version": "B" } } } },
+    "E3": { "status": "complete", "text": "Shared two past cover letters." },
+    "E6": { "status": "complete", "values": { "samples": "three emails", "banned": ["delve", "passionate"] } },
+    "F1": { "status": "complete", "values": { "sources": "public design job boards; company careers pages" } },
+    "F5": { "status": "complete", "text": "Never open the folder named Clients-NDA." },
+    "J7": { "status": "complete", "values": { "pace": "steady" } },
+    "J3": { "status": "complete", "values": { "mode": "scheduled", "wanted": true, "quiet_hours": "after 20:00 Lisbon time" } },
+    "J1": { "status": "complete", "values": { "level": "standing permission for form submits within the guardrails", "auto_submit": true } }
+  },
+  "features": {
+    "x_bookmarks": { "enabled": false },
+    "mail_watcher": { "enabled": true, "read_spam": true },
+    "linkedin_requests": { "enabled": false }
+  },
+  "notices": { "scheduled_runs": true },
+  "rules": { "S-letter": "accept", "S-tabs": { "edit": "Close each tab once I have the confirmation." }, "S-followup": "reject" }
+}

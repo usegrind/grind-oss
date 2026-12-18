@@ -1,0 +1,10 @@
+{
+  "_about": "Starter sources by field, offered for the person to confirm (F1). Neutral public sources only. Each person builds their own watch list and boards; no one else's list ships here.",
+  "any_field": ["company careers pages on Greenhouse, Lever, Ashby and Workable boards (found by search, saved to the person's own data/)", "public remote-job feeds read by npm run find", "the person's professional bodies and alumni networks"],
+  "by_field": {
+    "product design": ["public design job boards", "design community job boards", "startup job lists"],
+    "software engineering": ["public developer job boards", "startup job lists"],
+    "trades": ["trade union and council job boards", "contractor marketplaces", "local authority job pages"],
+    "research": ["university and institute vacancy pages", "funder-backed fellowships"]
+  }
+}

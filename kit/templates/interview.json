@@ -1,0 +1,62 @@
+{
+  "_how": "Copy to applications/<role>/interview.json when a company asks the person to do anything after they applied (an interview, a call, a test or assessment, a screening chat with a bot or an AI agent, a questionnaire or form, an offer). Fill every field from the company's emails (read every email from them in full) and from profile/facts.md and profile/proof.md only. Material is what is on file; anything not on file goes in gaps, in plain words, never invented. Grind's Next steps shows it after the run (interviews.mjs). Practice happens in Grind. Delete this _how line.",
+  "id": "<role folder name>",
+  "company": "<Company>",
+  "domain": "<company.com>",
+  "role": "<Role title as posted>",
+  "stage": "<the step's short name only, a few words, e.g. Video interview and numerical test; never the deadline, which goes in closes>",
+  "kind": "Interviews (the person speaks with a recruiter, a person or an AI recruiter): live | recorded | call | interview | ai-interview. Tests and other steps: assessment | test | assignment | chat | form | task | offer",
+  "closes": "<deadline or link expiry as UTC ISO, e.g. 2026-11-22T23:48:00Z; empty if none>",
+  "at": "<the interview's own time as UTC ISO when one is booked; empty if none>",
+  "applied": "<when the person applied, UTC ISO>",
+  "received": "<the email's Date, UTC ISO>",
+  "taken": "<when the person did the step, UTC ISO: set only from an email that says it was completed; empty until then>",
+  "results": [],
+  "from": "<Sender name, team>",
+  "email": "mail/<date>/<file>.txt",
+  "location": "<where the role is, and work mode>",
+  "fit": 0,
+  "cv": "<CV version sent>",
+  "where": "home",
+  "format": [
+    "<each part of what they asked for, with timing and rules, from the email>"
+  ],
+  "steps": [
+    {
+      "id": "read",
+      "text": "Read the prep guide and their email",
+      "due": "YYYY-MM-DD"
+    }
+  ],
+  "setup": {
+    "home": [
+      "<what a good spot at home needs>"
+    ],
+    "cowork": [
+      "<the same at a co-working space>"
+    ],
+    "other": [
+      "<anywhere else>"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "<topic from the email or the posting>",
+      "ask": "<how they will likely ask it>",
+      "listen": "<what they listen for>",
+      "material": [
+        "<true points from facts.md and proof.md>"
+      ],
+      "gaps": [
+        "<what is not on file, for the person to say in their own words>"
+      ]
+    }
+  ],
+  "brief": [
+    "<the company in a few true lines, with sources in the role's research notes>"
+  ],
+  "risks": [
+    "<what to be ready for>"
+  ]
+}

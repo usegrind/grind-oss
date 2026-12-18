@@ -1,0 +1,17 @@
+{
+  "_about": "Your settings. Onboarding fills them from your answers; nothing here comes from anyone else. A key left empty means the actions that need it stay held.",
+  "identity": { "short_name": "", "file_prefix": "", "email": "", "headline_suffix": "" },
+  "field": "",
+  "tracks": [],
+  "pay": { "floors": {} },
+  "search": {},
+  "approvals": { "level": "approve-every-send", "auto_submit": false },
+  "pacing": { "daily_cap": 5, "gap_minutes": [2, 4], "per_organisation_per_day": 2 },
+  "questions": { "pace": "steady", "drip_per_day": 3, "max_open": 6 },
+  "mode": "manual",
+  "scheduled": { "installed": false, "wanted": null, "quiet_hours": "", "told": null },
+  "browser": { "app": "Google Chrome", "new_tab_urls": ["chrome://newtab/", "chrome://new-tab-page/", "brave://newtab/", "about:blank"] },
+  "features": {},
+  "rules": {},
+  "reports": { "style": "one summary a day" }
+}

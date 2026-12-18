@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="d"/><feGaussianBlur in="d" stdDeviation="0.7" result="b"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.25 1.35" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="rough-s" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</defs>
+<path d="M90.8 124.6 L90.8 124.7 L93.1 125.3 L95.4 125.7 L97.7 126.0 L100.0 126.1 L102.3 126.1 L104.6 125.8 L106.9 125.3 L109.2 124.8 L109.2 124.6 L109.2 124.6 L109.0 123.8 L106.7 124.1 L104.5 124.3 L102.2 124.5 L100.0 124.5 L97.8 124.4 L95.5 124.2 L93.3 124.0 L91.0 123.7 L90.8 124.6Z" style="fill:var(--av-mouth,#1f1914)"/>
+</svg>

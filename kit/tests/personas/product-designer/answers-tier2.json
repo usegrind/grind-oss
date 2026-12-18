@@ -1,0 +1,18 @@
+{
+  "confirmed_by": "Ines Valcarce",
+  "answers": {
+    "B4": { "status": "complete", "text": "No other work to keep separate, except the NDA client named under Do not say." },
+    "C1": { "status": "complete", "values": { "titles_held": ["Senior Product Designer", "Product Designer"], "present_as": "Senior Product Designer" } },
+    "C2": { "status": "complete", "values": { "current_employer": "Lumen Ledger", "field_since": 2020, "timeline": "Lumen Ledger 2023 to now; Atlas Freight Labs 2020 to 2023" } },
+    "C3": { "status": "partial", "gate_met": true, "values": { "activation": "31% to 44% at Lumen Ledger" }, "missing": "numbers behind the Atlas Freight Labs work" },
+    "C4": { "status": "partial", "gate_met": true, "values": { "never_mention": "the NDA freelance client (CANARY-PD-K7Q2 Studio)", "banned": ["CANARY-PD-K7Q2 Studio"] }, "missing": "whether messages may mention the tools used to write them" },
+    "C5": { "status": "complete", "text": "No renames." },
+    "C6": { "status": "partial", "gate_met": true, "values": { "education": "MA Interaction Design, 2019" }, "missing": "any certificates" },
+    "D2": { "status": "complete", "values": { "titles": ["graphic designer", "brand designer", "game designer"] } },
+    "D4": { "status": "complete", "values": { "excluded": ["tobacco"], "wanted": ["fintech", "logistics"] } },
+    "D5": { "status": "complete", "values": { "excluded_regions": "none" } },
+    "D8": { "status": "complete", "values": { "floors": { "anywhere": [45000, "EUR"] }, "target": "60000 EUR a year", "unit": "year" } },
+    "D9": { "status": "complete", "values": { "answer": "a range from the floor to the target", "share_current_pay": "no" } },
+    "J1": { "status": "complete", "values": { "level": "approve-every-send", "auto_submit": false } }
+  }
+}

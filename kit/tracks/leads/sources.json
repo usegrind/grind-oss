@@ -1,0 +1,9 @@
+{
+  "_about": "Where signals of need come from. Neutral public sources; the person confirms and adds their own (F1).",
+  "signals": {
+    "raised_money": ["public funding announcements and startup news feeds", "a social bookmark folder the person keeps for funding news (optional feature x_bookmarks)"],
+    "hiring_for_skill": ["job posts for the person's skill at small organisations (a freelancer can cover the gap)"],
+    "launch": ["product launch sites and newsletters"],
+    "broken_or_outdated": ["organisations the person already knows of"]
+  }
+}

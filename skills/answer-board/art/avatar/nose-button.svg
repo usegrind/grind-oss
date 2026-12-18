@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="d"/><feGaussianBlur in="d" stdDeviation="0.7" result="b"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.25 1.35" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter>
+<filter id="rough-s" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</defs>
+<path d="M96.8 111.5 L97.1 111.8 L97.8 111.2 L98.5 110.6 L99.1 110.2 L99.6 109.9 L100.0 109.8 L100.4 109.9 L100.9 110.2 L101.5 110.6 L102.2 111.2 L102.9 111.9 L103.2 111.5 L103.2 111.5 L103.2 111.5 L102.6 110.8 L102.0 110.1 L101.4 109.5 L100.7 109.1 L100.0 109.0 L99.3 109.1 L98.6 109.5 L98.0 110.0 L97.3 110.7 L96.7 111.5 L96.8 111.5Z" style="fill:var(--av-feat,#1f1914)"/>
+</svg>

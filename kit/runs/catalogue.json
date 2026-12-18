@@ -1,0 +1,48 @@
+{
+  "_about": [
+    "Every kind of scheduled run. Read by runs.mjs (the installer), timetable.mjs, run.sh and watch.py.",
+    "setting: the switch on the board's Settings page (runs.<setting>). A kind whose switch is off does not start.",
+    "claude: the run starts Claude Code and uses the person's plan. browser: it needs the browser, so it waits for other browser work.",
+    "per_day: how many a day are suggested for each Claude plan. These are starting points, not measurements: the board shows when a limit stops a run, and the person changes the timetable to fit."
+  ],
+  "label_prefix": "com.grind.run",
+  "kinds": [
+    { "id": "apply", "flag": "--apply", "setting": "apply", "name": "Apply", "says": "Prepare matched roles with every check. Submit only what the gate and your approval level allow; the rest waits on the board.", "claude": true, "browser": true, "prompt": "apply.md", "per_day": { "pro": 2, "max5": 4, "max20": 8 } },
+    { "id": "search", "flag": "--search", "setting": "search", "name": "Scout", "says": "Find new roles on company boards and the web, score them and queue them.", "claude": true, "browser": false, "prompt": "search.md", "per_day": { "pro": 1, "max5": 2, "max20": 4 } },
+    { "id": "feeds", "flag": "--feeds", "setting": "search", "name": "Feed Reader", "says": "Read public hiring feeds for new companies. A script: no Claude usage and no browser.", "claude": false, "browser": false, "prompt": null, "per_day": { "pro": 2, "max5": 3, "max20": 3 } },
+    { "id": "linkedin", "flag": "--linkedin", "setting": "linkedin", "name": "LinkedIn Scout", "says": "Search LinkedIn for roles in your signed-in browser, at a person's pace, and queue them. Invites, messages and Easy Apply stay off unless you turn them on.", "claude": true, "browser": true, "prompt": "linkedin.md", "per_day": { "pro": 1, "max5": 2, "max20": 4 } },
+    { "id": "sites", "flag": "--sites", "setting": "sites", "name": "Site Reader", "says": "Read the job sites you added yourself, in your signed-in browser, search only and at a person's pace, and queue the roles. A run with no site on does not start Claude.", "claude": true, "browser": true, "prompt": "sites.md", "per_day": { "pro": 1, "max5": 2, "max20": 4 } },
+    { "id": "bookmarks", "flag": "--bookmarks", "setting": "bookmarks", "name": "Bookmark Reader", "says": "Read the X bookmark folders you named, in your signed-in browser, read only, and queue the roles the posts name. Off until you turn it on after its warning; a run with it off or no folder named does not start Claude.", "claude": true, "browser": true, "prompt": "bookmarks.md", "per_day": { "pro": 1, "max5": 2, "max20": 4 } },
+    { "id": "wrapup", "flag": "--wrapup", "setting": "skipped", "name": "Day Wrap-up", "says": "Re-check held roles against your new answers and complete the daily report.", "claude": true, "browser": true, "prompt": "wrap-up.md", "per_day": { "pro": 1, "max5": 1, "max20": 1 } }
+  ],
+  "plans": {
+    "pro": { "name": "Claude Pro", "model": "claude-sonnet-5-5" },
+    "max5": { "name": "Claude Max (5x)", "model": "claude-opus-5-5" },
+    "max20": { "name": "Claude Max (20x)", "model": "claude-opus-5-5" }
+  },
+  "low_power": {
+    "_about": "Low-power mode (runs.lowPower on the board's Settings page; a tester's request). An Apply run ends after per_apply_run applications and watch.py starts the next one fresh; the kinds listed use the lighter model; every run starts without the person's own plugins, hooks and connectors. on_by_default: what holds until the person sets the switch. per_start: with timed runs, about how many applications one start leads to, so low power sends what a normal run sends and does not spend the saving on more.",
+    "on_by_default": { "pro": false, "max5": false, "max20": false },
+    "model": "claude-sonnet-5-5",
+    "kinds": ["search", "linkedin", "sites", "bookmarks", "wrapup"],
+    "per_apply_run": [1, 2, 3],
+    "default_per_run": 2,
+    "per_start": 6
+  },
+  "sites_limits": {
+    "_about": "Job sites a person adds themselves. max_sites: how many their plan's runs can read at least once a day. per_run: sites read in one run, least recently read first. The page counts are in prompts/sites.md.",
+    "max_sites": { "pro": 1, "max5": 3, "max20": 5 },
+    "per_run": 2
+  },
+  "bookmarks_limits": {
+    "_about": "X bookmark folders a person names. Half as many runs a day as the kit's author uses, for an account that has not been read this way before. The post count is in prompts/bookmarks.md.",
+    "max_folders": 3,
+    "posts_per_folder": 40
+  },
+  "linkedin_limits": {
+    "_about": "Half of the limits the kit's author runs with, for an account that has not been paced before.",
+    "invites": { "per_run": 1, "per_day": 15, "per_week": 40 },
+    "messages": { "per_run": 2, "per_day": 5, "per_role": 1, "first_need_approval": 3 },
+    "easy_apply": { "per_run": 1, "per_day": 5, "hours_between": 4 }
+  }
+}

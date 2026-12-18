@@ -1,0 +1,65 @@
+{
+  "_about": [
+    "Automations that are OFF until the person says yes. Each one is offered as a question, and only where it fits: their tracks, their field, and the countries they look in.",
+    "fits.tracks and fits.countries: the feature is offered only when one of them matches (\"any\" matches all). fits.fields: words matched against the person's field (config field); \"any\" matches all.",
+    "The answer goes to profile/config.json under features.<id>: {\"enabled\": true|false, ...limits}. A feature with no answer is off."
+  ],
+  "features": {
+    "mail_watcher": {
+      "title": "Mail watcher",
+      "question": "Should a watcher read your inbox (and the spam folder) every few minutes for replies and sign-in codes? It never clicks a link and never types a code; it only tells you.",
+      "fits": { "tracks": "any", "fields": "any", "countries": "any" },
+      "needs": ["H1", "J6"],
+      "limits": { "read_spam": false }
+    },
+    "x_bookmarks": {
+      "title": "X bookmark folders",
+      "question": "Do you save job posts or funding news on X? Runs can read a bookmark folder you name (read only; nothing is posted, followed or liked). It is asked in set-up (setup.json, x_bookmarks), with its warning, and recorded there with the folder's name.",
+      "fits": { "tracks": ["jobs", "leads", "leads:investors"], "fields": ["design", "engineer", "developer", "product", "startup", "founder", "marketing", "writer", "data", "research"], "countries": "any" },
+      "needs": ["F1"],
+      "limits": { "folders": [] }
+    },
+    "linkedin_requests": {
+      "title": "LinkedIn connection requests after an application",
+      "question": "After you apply, may connection requests (with a short note) go out in your name to people at that organisation whose profile confirms they work there now? Messages are always sent by you.",
+      "fits": { "tracks": ["jobs", "leads", "leads:investors"], "fields": "any", "countries": "any" },
+      "needs": ["G3", "E6"],
+      "limits": { "max_per_day": 10, "notes": true, "messages_sent_by_claude": false }
+    },
+    "talent_networks": {
+      "title": "Talent networks",
+      "question": "When an organisation you like has a talent network or 'keep me in mind' form, may runs join it for you with your standing answers?",
+      "fits": { "tracks": ["jobs"], "fields": "any", "countries": "any" },
+      "needs": ["E5", "J1"],
+      "limits": { "max_per_run": 3 }
+    },
+    "job_feeds": {
+      "title": "Public job feeds",
+      "question": "Should runs read public job feeds for your field (no browser, no sign-in)?",
+      "fits": { "tracks": ["jobs"], "fields": ["design", "engineer", "developer", "product", "data", "marketing", "writer", "support", "sales"], "countries": "any" },
+      "needs": ["D1", "F1"],
+      "limits": {}
+    },
+    "seek_runs": {
+      "title": "SEEK in Site Reader",
+      "question": "SEEK is a large job board in Australia and New Zealand. Should it be one of your job sites, read by Site Reader (search only; applying stays the normal way)?",
+      "fits": { "tracks": ["jobs"], "fields": "any", "countries": ["Australia", "New Zealand"] },
+      "needs": ["D1", "D7", "F2"],
+      "limits": {}
+    },
+    "wellfound_runs": {
+      "title": "Wellfound in Site Reader",
+      "question": "Wellfound lists startups that are hiring. Should it be one of your job sites, read by Site Reader to find organisations (not to apply through it)?",
+      "fits": { "tracks": ["jobs"], "fields": ["design", "engineer", "developer", "product", "data", "marketing", "sales", "operations"], "countries": "any" },
+      "needs": ["D1", "F2"],
+      "limits": {}
+    },
+    "linkedin_jobs_runs": {
+      "title": "LinkedIn Scout",
+      "question": "Should LinkedIn Scout search LinkedIn Jobs for you (read only, never Easy Apply)?",
+      "fits": { "tracks": ["jobs"], "fields": "any", "countries": "any" },
+      "needs": ["D1", "F2"],
+      "limits": {}
+    }
+  }
+}

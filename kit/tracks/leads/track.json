@@ -1,0 +1,137 @@
+{
+  "id": "leads",
+  "name": "Leads",
+  "status": "first-version",
+  "opportunity_word": "lead",
+  "money_unit": "a day rate, a project minimum or a retainer, in the currency the person chose (D8)",
+  "time_model": {
+    "kind": "signal",
+    "days": 45,
+    "says": "a signal of need (funding raised, hiring for the skill, a launch) is worth acting on for about six weeks"
+  },
+  "outcome_states": [
+    "researched",
+    "contacted",
+    "replied",
+    "call",
+    "proposal",
+    "won",
+    "lost"
+  ],
+  "adds_areas": [
+    "G4",
+    "G5"
+  ],
+  "blocking_areas": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "D1",
+    "D7",
+    "C2",
+    "C4",
+    "D2",
+    "D4",
+    "D5",
+    "D8",
+    "J1",
+    "G4"
+  ],
+  "gates": {
+    "search": "tier1",
+    "draft": "tier1",
+    "send": "tier2, and every cold message approved by the person"
+  },
+  "documents": "documents.md",
+  "run_prompt": "run-prompt.md",
+  "script": "leads.mjs",
+  "uses": [
+    "skills/job-applications references/cold-outreach.md and research.md",
+    "skills/learning-loop (preflight)",
+    "skills/adaptive-voice"
+  ],
+  "about": "Everything that is not a job, a grant, a scholarship or a hackathon: people and organisations worth a conversation. Groups are chosen at onboarding and can be changed in Settings.",
+  "subgroups": [
+    {
+      "id": "clients",
+      "name": "Clients",
+      "adds_areas": [
+        "G4"
+      ],
+      "token": "leads:clients",
+      "says": "Organisations that show a sign they need your skill now. The lead list, first-contact drafts and the send gate are built for this group."
+    },
+    {
+      "id": "investors",
+      "name": "Investors and funding",
+      "adds_areas": [
+        "G5"
+      ],
+      "blocking_areas": [
+        "G5",
+        "C4"
+      ],
+      "token": "leads:investors",
+      "states": [
+        "researched",
+        "intro_asked",
+        "contacted",
+        "meeting",
+        "diligence",
+        "committed",
+        "passed"
+      ],
+      "says": "A raise. Often bound by others (co-founders, a board, confidentiality): every message needs the approvals named in G5. Questions only so far."
+    },
+    {
+      "id": "collaborations",
+      "name": "Collaborations",
+      "adds_areas": [],
+      "token": "leads:collaborations",
+      "says": "Partnerships on your own projects."
+    },
+    {
+      "id": "speaking",
+      "name": "Speaking and events",
+      "adds_areas": [],
+      "token": "leads:speaking",
+      "says": "Invitations to speak, judge or join a panel, with prep on the board."
+    },
+    {
+      "id": "press",
+      "name": "Press and features",
+      "adds_areas": [],
+      "token": "leads:press",
+      "says": "Requests to feature you or your work."
+    },
+    {
+      "id": "mentoring",
+      "name": "Mentoring asks",
+      "adds_areas": [],
+      "token": "leads:mentoring",
+      "says": "People asking for your time as a mentor."
+    },
+    {
+      "id": "community",
+      "name": "Community notes",
+      "adds_areas": [],
+      "token": "leads:community",
+      "says": "Notes from people who use or follow your work."
+    },
+    {
+      "id": "meetings",
+      "name": "Meeting invites",
+      "adds_areas": [],
+      "token": "leads:meetings",
+      "says": "Calendar invitations from people."
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "adds_areas": [],
+      "token": "leads:other",
+      "says": "Anything that fits none of the above."
+    }
+  ]
+}

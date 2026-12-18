@@ -1,0 +1,19 @@
+{
+  "confirmed_by": "Ines Valcarce",
+  "setup": {
+    "person": { "pronouns": "she/her", "headline": "Product Designer", "work": ["Lumen Ledger", "the Porto transit app"], "spell": ["Figma", "Porto"] },
+    "spaces": { "jobs": { "colour": "teal" }, "leads": { "on": true, "colour": 288 } },
+    "lead_groups": ["clients", "speaking"],
+    "plan": "max5",
+    "hours": { "from": "09:00", "to": "21:00" },
+    "runs": ["apply", "search", "feeds", "sites", "wrapup"],
+    "x_bookmarks": ["Job Postings", "raised money"],
+    "accept_x_risk": true,
+    "job_sites": [{ "name": "Alpha Jobs", "address": "https://alpha.example/jobs" }],
+    "accept_site_risk": true,
+    "linkedin_actions": ["invites"],
+    "accept_linkedin_risk": true,
+    "mail_reading": false,
+    "speech_model": true
+  }
+}

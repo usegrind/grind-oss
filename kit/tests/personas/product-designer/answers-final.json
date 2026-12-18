@@ -1,0 +1,6 @@
+{
+  "confirmed_by": "Ines Valcarce",
+  "answers": {
+    "C4": { "status": "complete", "values": { "never_mention": "the NDA freelance client", "tools_in_messages": "never" } }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_about": [
+    "The two-tier must-answer gate. Tier 1 (name, contact, field and goal, where the person lives, work rights): nothing runs without it. Tier 2 (pay floors, the no-go lists, the facts they can claim, approval level): nothing is submitted or sent without it; search, ranking and drafts may run.",
+    "Auto-submit (submitting without asking each time) also needs at least 50% of the coverage map answered, where a complete area counts 1, a partly answered one 0.5 and an unknown one 0; every safety-critical area complete (partial is not enough, whatever the percentage); and the person's own standing permission in profile/config.json.",
+    "Read by kit/gate/gate.mjs, which takes tier and status data from scripts/coverage.mjs --json. A run that hits the gate stops that action and puts the missing questions at the top of the day's questions; nothing is guessed."
+  ],
+  "actions": {
+    "search": { "needs": ["tier1"], "says": "search and rank opportunities" },
+    "rank": { "needs": ["tier1"], "says": "score opportunities" },
+    "draft": { "needs": ["tier1"], "says": "draft documents and messages for the person to read" },
+    "submit": { "needs": ["tier1", "tier2"], "says": "submit a form, with the person approving this submit" },
+    "send": { "needs": ["tier1", "tier2"], "says": "send a message, with the person approving this send" },
+    "auto-submit": { "needs": ["tier1", "tier2", "coverage_bar", "safety_critical", "standing_permission"], "says": "submit without asking the person each time" }
+  },
+  "coverage_bar": { "metric": "weighted_pct", "min": 50, "counting": "a complete area counts 1, a partly answered one 0.5, an unknown one 0", "says": "at least half of the coverage map answered" },
+  "safety_critical": {
+    "areas": ["D7", "D8", "C2", "C4", "D2", "D4", "D5", "J1"],
+    "says": "work rights and visas, pay floors, the facts they can claim and what must never be said, the no-go lists (skip list, industries, regions), and the approval level"
+  },
+  "standing_permission": { "config": "approvals.auto_submit", "equals": true, "says": "the person has given standing permission to submit without asking (offered only after five approved sends)" }
+}

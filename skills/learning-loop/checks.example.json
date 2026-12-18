@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "about": "Example checks for <workspace>/profile/preflight-checks.json. Copy, keep what fits the person, delete the rest. Regexes are strings: \"/pattern/flags\" is used as written, plain text matches case-insensitively. Every check takes \"id\" (named by the ledger), \"kind\", optional \"severity\" (error, the default, or warning) and \"disabled\": true.",
+  "ledger": "corrections.md",
+  "paths": { "cv_dir": "../Resume/CV", "letters_dir": "../Resume/Cover Letters" },
+  "answers_files": ["form-answers-submitted.md", "form-answers-draft.md"],
+  "targets_note": "targets: answers (the saved form answers), letter, cv, message (a --file draft), posting, posting_location",
+  "checks": [
+    { "id": "answers-saved", "kind": "answers_saved",
+      "message": "Save the form answers before submit." },
+
+    { "id": "never-say-x", "kind": "pattern", "targets": ["answers", "letter", "cv", "message"],
+      "regex": "/\\bphrase they banned\\b/i", "message": "Why it is banned, in one line.",
+      "_options": "field: only answers whose field matches this regex. first_chars: only the opening N characters (for 'lead with X' rules)." },
+
+    { "id": "must-say-y", "kind": "require_pattern", "targets": ["letter"],
+      "regex": "/Thanks for your time\\./", "message": "Letters end with the person's sign-off." },
+
+    { "id": "banned-list", "kind": "banned_list", "file": "banned.txt", "targets": ["answers", "cv"],
+      "_options": "file: one pattern per line, # for comments, relative to the profile folder." },
+
+    { "id": "employer-required", "kind": "field_required", "field": "/employer|last company/i",
+      "message": "Never blank: the current or last employer is on file." },
+
+    { "id": "portfolio-link", "kind": "field_expect", "field": "/^portfolio/i",
+      "expect": "/example\\.com/", "unless_posting": "/case stud/i", "else_expect": "/behance\\.net/",
+      "message": "Portfolio field takes the personal site.", "else_message": "This posting asks for case studies.",
+      "_options": "expect: answer must match. forbid: answer must not match. unless_posting: regex on the posting text that switches to else_expect (and turns forbid off)." },
+
+    { "id": "salary-floor", "kind": "field_number_min", "field": "/salary/i", "min": 80000,
+      "message": "Below the floor." },
+
+    { "id": "countries-match-posting", "kind": "countries_match_posting",
+      "field": "/countr(?:y|ies)[^|]*(?:work|anticipat)/i", "max_extra_when_open": 2,
+      "_options": "Countries come from the posting's location line and 'based in' lines (cities and regions are mapped). When the posting names countries, any other ticked country is an error. When it names none, more than max_extra_when_open is an error." },
+
+    { "id": "work-mode-match-posting", "kind": "work_mode_match_posting", "field": "/remote|office|on-?site|hybrid/i",
+      "_options": "Error when the answer contradicts a remote, hybrid or office posting. Warning when the posting says nothing and the answer commits to one side; 'open to either' passes." },
+
+    { "id": "title-for-role", "kind": "title_for_role", "field": "/title/i",
+      "default": "Senior Product Designer", "never": ["/^product designer$/i"],
+      "builder_title": "/design engineer/i", "builder_signals": "/engineer|prototyp\\w* in code|AI-first/i",
+      "lead_title": "/lead|head|director/i", "lead_signals": "/\\b(?:lead|head of|director)\\b/i",
+      "check_cv_headline": true,
+      "_options": "Checks the title field, 'I'm a ...' lines in letters and messages, and the CV headline (line 2 of the CV text). Flags never-titles, a builder title on a role with no builder signal (warning if the value also holds the default), an underselling title on a lead role, and a title field that disagrees with the CV headline." },
+
+    { "id": "cover-letter-attached", "kind": "cover_letter", "field": "/cover letter/i",
+      "_options": "Error when the answers say none was sent. Warning when there is no letter and the answers don't say the form had no field." },
+
+    { "id": "numbers-sourced", "kind": "numbers_sourced", "targets": ["answers", "letter", "message"],
+      "sources": ["facts.md"], "ignore": "/^\\+?254/",
+      "_options": "Every number (10 or more, or with %, $, +, K, M) must appear in the source files. Years and phone numbers are skipped." },
+
+    { "id": "years-claim", "kind": "years_claim", "since": 2019, "targets": ["answers", "letter", "cv", "message"],
+      "field": "/years of experience/i",
+      "_options": "Flags 'N years of experience' style claims above (error) or below (warning) the years since 'since'." },
+
+    { "id": "answers-from-bank", "kind": "from_bank", "targets": ["answers"], "free_text_words": 20, "min_words": 6,
+      "sources": ["answer-bank.md"], "allow": "/caught my eye/i",
+      "_options": "Each sentence of free text (answers of free_text_words or more; letters whole) must be found in the sources. allow: sentences that may be new." },
+
+    { "id": "honest-options", "kind": "max_options", "max": 4, "exclude_field": "/countr|link/i",
+      "message": "Tick only what is true and fits." },
+
+    { "id": "skip-location", "kind": "posting_forbid", "where": "location", "regex": "/\\bSomewhere\\b/i",
+      "message": "On the person's skip list.", "_options": "where: location, title or body." },
+
+    { "id": "voice-check", "kind": "external", "targets": ["letter", "message"],
+      "command": ["node", "~/.claude/skills/job-applications/scripts/voice-check.mjs", "{file}", "--profile", "{profile}"],
+      "_options": "Runs a command (no shell) on each target file; a non-zero exit is a finding, with the command's ERROR lines." },
+
+    { "id": "stale-old-rule", "kind": "superseded", "files": ["profile/facts.md", "templates/"],
+      "regex": "/old rule wording/i", "message": "Replaced on <date> by <new rule>.",
+      "_options": "Scans rule files (paths from the workspace root; a path ending in / means every .md in it) for wording a newer correction replaced. Shown under 'Rule files'." }
+  ]
+}

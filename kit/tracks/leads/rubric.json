@@ -1,0 +1,11 @@
+{
+  "_about": "Default score (0 to 100) for a lead. Segment and signal weights are overridden by the person's answers in outreach/clients.md.",
+  "parts": {
+    "segment": { "weight": 30, "says": "the organisation is in a segment the person serves (G4 segments)" },
+    "signal": { "weight": 30, "says": "a fresh, specific signal of need; older than the time window scores 0" },
+    "budget": { "weight": 20, "says": "evidence they can pay at or above the person's minimum (D8)" },
+    "fit": { "weight": 20, "says": "past work the person can show is close to what they need (C7, C8)" }
+  },
+  "signal_strength": { "raised_money": 1.0, "hiring_for_skill": 1.0, "launch": 0.7, "broken_or_outdated": 0.6, "other": 0.4 },
+  "never": ["an excluded industry, region or organisation", "anyone in outreach/history.md marked never contact", "a second cold message that does not acknowledge the first"]
+}

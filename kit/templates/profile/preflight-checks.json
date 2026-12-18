@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "about": "This person's pre-flight checks: every correction they make becomes a check here (learning-loop skill).",
+  "ledger": "profile/corrections.md",
+  "paths": { "cv_dir": "", "letters_dir": "" },
+  "answers_files": ["profile/answer-bank.md", "profile/form-answers.md"],
+  "checks": []
+}

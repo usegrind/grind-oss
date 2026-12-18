@@ -1,0 +1,11 @@
+{
+  "_about": "Default parts of the 0 to 100 score. The person re-weighs them with one question (D11: pay, place, the work itself, or the organisation). Their profile/targeting.md Score section wins over this file.",
+  "parts": {
+    "work": { "weight": 35, "says": "the work matches what they go for (D1) and is not on the skip list (D2)" },
+    "level": { "weight": 15, "says": "the level and years asked fit their experience (D3)" },
+    "place": { "weight": 20, "says": "work mode, country and work rights fit (D6, D7); a role they cannot legally take scores 0 here" },
+    "pay": { "weight": 20, "says": "posted pay at or above their floor for this mode and region (D8); unknown pay scores half" },
+    "organisation": { "weight": 10, "says": "industry and organisation fit (D4, D10)" }
+  },
+  "never": ["anything on the skip list, in an excluded industry or region, or at an organisation to avoid", "a posting that shows signs of being fake (D12)"]
+}

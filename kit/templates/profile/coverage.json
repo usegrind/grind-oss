@@ -1,0 +1,1226 @@
+{
+  "_about": "This person's coverage file: one entry per area of the 63-area map, its status, when it was last confirmed and the question for any gap. Made by onboarding from kit/onboarding/areas.json; read by npm run coverage and the gate.",
+  "version": 1,
+  "built": null,
+  "tracks": [],
+  "statuses": {
+    "complete": "Answered fully enough for every action it covers.",
+    "partial": "Part of it is answered; the question names what is missing.",
+    "unknown": "Nothing on file answers it.",
+    "not_applicable": "Belongs to a track this person is not pursuing."
+  },
+  "tiers": {
+    "1": "Nothing runs without it.",
+    "2": "Nothing is submitted or sent without it; search, ranking and drafts may run.",
+    "3": "A gap stops only the item that needs it."
+  },
+  "areas": {
+    "A1": {
+      "title": "Names: on documents, legal, preferred, pronouns",
+      "group": "A. Identity and contact",
+      "kind": "P",
+      "tier": 1,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "search",
+        "draft",
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Identity"
+        },
+        {
+          "path": "profile/form-answers.md",
+          "section": "Identity and contact"
+        }
+      ],
+      "question": "What name goes on your documents? Is your legal name different (for official forms)? What should people call you?",
+      "stale_after_days": 365
+    },
+    "A2": {
+      "title": "Contact: sending email, phone, postal address",
+      "group": "A. Identity and contact",
+      "kind": "P",
+      "tier": 1,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "search",
+        "draft",
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/form-answers.md",
+          "section": "Identity and contact"
+        }
+      ],
+      "question": "Which email should messages go out from, and is it used only for this? Which phone number goes on forms? Do forms ever need your street address?",
+      "stale_after_days": 30
+    },
+    "A3": {
+      "title": "Where they live, time zone, planned moves",
+      "group": "A. Identity and contact",
+      "kind": "P",
+      "tier": 1,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "search",
+        "draft",
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Identity"
+        }
+      ],
+      "question": "Where do you live now (city and country)? Are you likely to move in the next six months? Which time zone should meetings use?",
+      "stale_after_days": 30
+    },
+    "A4": {
+      "title": "Languages and level",
+      "group": "A. Identity and contact",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Languages"
+        }
+      ],
+      "question": "Which languages can you work in, and at what level?",
+      "stale_after_days": 180
+    },
+    "A5": {
+      "title": "Links and public presence, and the order of the links block",
+      "group": "A. Identity and contact",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "draft"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/links.md",
+          "section": "Links"
+        }
+      ],
+      "question": "Where can someone see your work or check your credentials online (a portfolio, a licence register, reviews, publications, a company page)? Which link should always come first?",
+      "stale_after_days": 90
+    },
+    "B1": {
+      "title": "Tracks being pursued",
+      "group": "B. Goals",
+      "kind": "P",
+      "tier": 1,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "search",
+        "draft",
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Goal"
+        }
+      ],
+      "question": "What are you going after: a job, clients or customers, a grant, a scholarship, investment, or something else?",
+      "stale_after_days": 90
+    },
+    "B2": {
+      "title": "Urgency and the outcome wanted",
+      "group": "B. Goals",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Goal"
+        }
+      ],
+      "question": "By when do you need this to work, and what would a good result look like in three months?",
+      "stale_after_days": 30
+    },
+    "B3": {
+      "title": "Type of engagement: full-time, part-time, contract, per project",
+      "group": "B. Goals",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": [
+        "jobs",
+        "leads"
+      ],
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Pay and terms"
+        }
+      ],
+      "question": "Full-time, part-time, contract, per project, or any of these?",
+      "stale_after_days": 90
+    },
+    "B4": {
+      "title": "Other work kept separate (side contracts, own ventures, confidential engagements)",
+      "group": "B. Goals",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Do not say"
+        }
+      ],
+      "question": "Is there other paid work, or a business of yours, that must stay separate or never be mentioned?",
+      "stale_after_days": 60
+    },
+    "C1": {
+      "title": "Title rules: titles held, and which true title fits which opportunity",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": [
+        "jobs",
+        "leads"
+      ],
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Title"
+        }
+      ],
+      "question": "Which titles have you actually held? For each kind of opportunity, which true title fits best? Are any titles off limits even though they would be true?",
+      "stale_after_days": 180
+    },
+    "C2": {
+      "title": "Work history: employers, dates, current or last employer, years in the field",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Work history"
+        }
+      ],
+      "question": "Is the timeline taken from your documents right? When a form asks for your current or last employer, which one do we name? Since what year have you done this work?",
+      "stale_after_days": 180
+    },
+    "C3": {
+      "title": "Claims ledger: the numbers and results behind each claim",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Results behind the claims"
+        }
+      ],
+      "question": "Your documents say you did [X]. Is there a number or result behind it (size, money, time, people)?",
+      "stale_after_days": 180
+    },
+    "C4": {
+      "title": "Never say, confidential, off the documents, disclosure rules",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Do not say"
+        },
+        {
+          "path": "profile/banned.txt"
+        }
+      ],
+      "question": "Is there anything (a past employer, a side business, a product, a dispute, a health matter, a client) that must never appear? Should your messages ever mention the tools you use to write or apply?",
+      "stale_after_days": 180
+    },
+    "C5": {
+      "title": "Names and renames of employers, products and projects",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Names and renames"
+        }
+      ],
+      "question": "Have any of your employers, products or projects changed their names? Which name should we use now?",
+      "stale_after_days": 60
+    },
+    "C6": {
+      "title": "Credentials: education, licences, certificates, awards, with jurisdiction and expiry",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Credentials"
+        }
+      ],
+      "question": "Which licences, certificates, qualifications or awards do you hold? Where is each valid, and when does it expire? Should education be listed always, or only when asked?",
+      "stale_after_days": 180
+    },
+    "C7": {
+      "title": "Proof bank: stories with numbers, by theme",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "draft"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/proof.md",
+          "section": "Stories"
+        }
+      ],
+      "question": "Tell me about two pieces of work you are proud of: what was the situation, what did you do, and what changed?",
+      "stale_after_days": 180
+    },
+    "C8": {
+      "title": "Work samples: public, private link only, never",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": [
+        "jobs",
+        "leads",
+        "grants"
+      ],
+      "files": [
+        {
+          "path": "profile/links.md",
+          "section": "Work samples"
+        }
+      ],
+      "question": "Which samples of your work can be shown publicly, which only by private link, and which never? Where are they?",
+      "stale_after_days": 90
+    },
+    "C9": {
+      "title": "References and referees",
+      "group": "C. Facts and claims",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/form-answers.md",
+          "section": "References"
+        }
+      ],
+      "question": "Who can vouch for you? May we give their details when a form asks, or should we ask you each time?",
+      "stale_after_days": 180
+    },
+    "D1": {
+      "title": "What to go for, and its other names",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 1,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "search",
+        "draft",
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "What to go for"
+        }
+      ],
+      "question": "What kinds of work are you after? What else is the same work called (other titles, trade names, programme names)?",
+      "stale_after_days": 90
+    },
+    "D2": {
+      "title": "Close but not theirs (the skip list)",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Skip list"
+        }
+      ],
+      "question": "What sounds close to your work but is not what you do or want?",
+      "stale_after_days": 90
+    },
+    "D3": {
+      "title": "Level and experience fit",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "search"
+      ],
+      "tracks": [
+        "jobs",
+        "grants",
+        "scholarships"
+      ],
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Level"
+        }
+      ],
+      "question": "What level are you at? How far above your experience is an opportunity still worth trying?",
+      "stale_after_days": 180
+    },
+    "D4": {
+      "title": "Industries and sectors: wanted, open, excluded",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Industries"
+        }
+      ],
+      "question": "Are there industries or sectors you won't work in? Any you especially want?",
+      "stale_after_days": 90
+    },
+    "D5": {
+      "title": "Countries and regions: excluded, preferred",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Place"
+        }
+      ],
+      "question": "Are there countries or regions you won't take work or money from, or won't move to? If you tell us why, we can tell when an exception would apply.",
+      "stale_after_days": 180
+    },
+    "D6": {
+      "title": "Work mode, travel and relocation",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": [
+        "jobs",
+        "leads"
+      ],
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Place"
+        }
+      ],
+      "question": "Remote, hybrid, on site, or travelling to sites? How far will you travel each day? Would you relocate, and where to?",
+      "stale_after_days": 90
+    },
+    "D7": {
+      "title": "Work rights and visas, by country",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 1,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "search",
+        "draft",
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/form-answers.md",
+          "section": "Work authorization and sponsorship"
+        }
+      ],
+      "question": "Where can you legally work today without sponsorship? Which visas do you hold, and what exactly does each allow?",
+      "follow_ups": [
+        "For each country you would like to work in: would you need sponsorship there?"
+      ],
+      "stale_after_days": 30
+    },
+    "D8": {
+      "title": "Money: floor and target, by work mode and region, with currency and unit",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Pay and terms"
+        }
+      ],
+      "question": "What is the least you would accept, and what are you aiming for? In which currency, and per hour, day, month, year or project? Does it change if the work is remote, on site or abroad?",
+      "stale_after_days": 60
+    },
+    "D9": {
+      "title": "What to type when a form asks about pay",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": [
+        "jobs",
+        "leads"
+      ],
+      "files": [
+        {
+          "path": "profile/form-answers.md",
+          "section": "Pay"
+        }
+      ],
+      "question": "When a form asks what you expect, should we give a number, a range, or 'negotiable'? Will you share your current or last pay?",
+      "stale_after_days": 60
+    },
+    "D10": {
+      "title": "Organisations: wish list, never apply to, restrictions",
+      "group": "D. Targeting",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Organisations"
+        }
+      ],
+      "question": "Which organisations would you love to work with? Are there any you must avoid (a past employer, a competitor, a contract that restricts you)?",
+      "stale_after_days": 90
+    },
+    "D11": {
+      "title": "Scoring weights and threshold",
+      "group": "D. Targeting",
+      "kind": "D",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "search"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Score"
+        }
+      ],
+      "question": "Which matters most to you: pay, place, the work itself, or the organisation?",
+      "stale_after_days": 90
+    },
+    "D12": {
+      "title": "Freshness window, odds, signs of fake postings",
+      "group": "D. Targeting",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "None: method. Ships with the kit.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "E1": {
+      "title": "CV method: families, versions and the optional A/B/C test (resume-sensei)",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "draft"
+      ],
+      "tracks": [
+        "jobs"
+      ],
+      "files": [
+        {
+          "path": "profile/cv-method.md",
+          "section": "CV method"
+        }
+      ],
+      "question": "What kinds of roles do you go for that would want a different CV (one CV for everything is fine to start)? For each, which roles is it for and what true title does it carry?",
+      "follow_ups": [
+        "Do you want one version of each CV, or more (for example one page, full length with results first, your original)? Which goes out when nothing else decides?",
+        "Would you like to test your versions against each other (off unless you say yes)? If so, how many of each version in every few applications, and which roles stay out of the test with a fixed version?",
+        "Any rules of your own for your CV: wording you never want, what always goes first?"
+      ],
+      "stale_after_days": 90
+    },
+    "E2": {
+      "title": "Document norms: length, photo, date of birth, address, what goes first",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "draft"
+      ],
+      "tracks": [
+        "jobs",
+        "grants",
+        "scholarships"
+      ],
+      "files": [
+        {
+          "path": "profile/targeting.md",
+          "section": "Documents"
+        }
+      ],
+      "question": "Is there anything you always or never want on your CV (a photo, your date of birth, your home address, references)?",
+      "stale_after_days": 180
+    },
+    "E3": {
+      "title": "Letter shape for the track: cover letter, proposal, statement, pitch email, quote",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "draft"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/answer-bank.md",
+          "section": "Letters"
+        }
+      ],
+      "question": "Share two or three letters, proposals or statements you wrote and were happy with.",
+      "stale_after_days": 180
+    },
+    "E4": {
+      "title": "Answer bank: their own answers to free-text questions",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/answer-bank.md",
+          "section": "Answers"
+        }
+      ],
+      "question": "A form asks a question your answer bank does not cover. Here it is word for word: how would you answer it?",
+      "stale_after_days": 180
+    },
+    "E5": {
+      "title": "Standing form answers: diversity, consents, notice, start date, how they heard",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": [
+        "jobs",
+        "grants",
+        "scholarships"
+      ],
+      "files": [
+        {
+          "path": "profile/form-answers.md",
+          "section": "Standing answers"
+        }
+      ],
+      "question": "Do you want to answer diversity questions, or decline? What is your notice period, and when could you start?",
+      "stale_after_days": 180
+    },
+    "E6": {
+      "title": "Voice: measured style, by channel, phrases banned",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/voice.md",
+          "section": "Samples"
+        },
+        {
+          "path": "profile/banned.txt"
+        }
+      ],
+      "question": "Paste three to five messages you wrote yourself. Which words or phrases do you hate seeing?",
+      "stale_after_days": 180
+    },
+    "E7": {
+      "title": "Voice training rounds (ongoing)",
+      "group": "E. Documents and words",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "None: runs as training rounds with the adaptive-voice skill, not as questions.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "E8": {
+      "title": "Sign-off, signature, names of uploaded files",
+      "group": "E. Documents and words",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/voice.md",
+          "section": "Sign-off"
+        }
+      ],
+      "question": "How do you sign off emails? (Uploaded files are named \"<Your name> - CV.pdf\" unless you say otherwise.)",
+      "stale_after_days": 180
+    },
+    "E9": {
+      "title": "Document checks (ATS parse, keyword fidelity)",
+      "group": "E. Documents and words",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": [
+        "jobs"
+      ],
+      "files": [],
+      "question": "None: method. Ships with the kit.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "F1": {
+      "title": "Where opportunities come from for their field and track",
+      "group": "F. Sources and platforms",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "search"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/sources.md",
+          "section": "Sources"
+        }
+      ],
+      "question": "Where do people in your field find work, clients or funding? Here is a starter list for your field: what should we add or drop?",
+      "stale_after_days": 90
+    },
+    "F2": {
+      "title": "Accounts held, and which are signed in",
+      "group": "F. Sources and platforms",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/platforms.md",
+          "section": "Accounts"
+        }
+      ],
+      "question": "Which sites do you already have accounts on (job boards, marketplaces, funder portals, LinkedIn)?",
+      "stale_after_days": 90
+    },
+    "F3": {
+      "title": "Limits and quirks of each platform",
+      "group": "F. Sources and platforms",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "None: learned from runs and written to profile/platforms.md.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "F4": {
+      "title": "Verification codes and CAPTCHAs: where codes arrive",
+      "group": "F. Sources and platforms",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/platforms.md",
+          "section": "Verification codes"
+        }
+      ],
+      "question": "Do sign-in codes come by email or by text message? (Codes are always typed by you, never by the system.)",
+      "stale_after_days": 180
+    },
+    "F5": {
+      "title": "Sources never to open (folders, accounts, other people's documents)",
+      "group": "F. Sources and platforms",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "search",
+        "draft"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/sources.md",
+          "section": "Never read or use"
+        }
+      ],
+      "question": "Are there folders, accounts or documents that must never be opened?",
+      "stale_after_days": 365
+    },
+    "G1": {
+      "title": "Follow-ups: whether, when, how, and their own lines",
+      "group": "G. Contact and outreach",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/voice.md",
+          "section": "Follow-ups"
+        }
+      ],
+      "question": "Do you follow up after applying: once, never, or only by email? Write one follow-up line the way you would say it.",
+      "stale_after_days": 90
+    },
+    "G2": {
+      "title": "Contact history, warm contacts, people never to contact",
+      "group": "G. Contact and outreach",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "outreach/history.md",
+          "section": "Contacts"
+        }
+      ],
+      "question": "Have you already contacted anyone we might write to? Is there anyone you would rather reach yourself, or never contact?",
+      "stale_after_days": 90
+    },
+    "G3": {
+      "title": "Networking automation (connection requests and notes, social drafts, limits)",
+      "group": "G. Contact and outreach",
+      "kind": "S",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": [
+        "jobs",
+        "leads",
+        "leads:investors"
+      ],
+      "files": [],
+      "question": "May connection requests go out in your name after an application? With a note? How many a day, at most? (Messages are always sent by you.)",
+      "stale_after_days": 60
+    },
+    "G4": {
+      "title": "Client outreach: who to write to, the offer, the price",
+      "group": "G. Contact and outreach",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": [
+        "leads:clients"
+      ],
+      "files": [
+        {
+          "path": "outreach/clients.md",
+          "section": "Offer"
+        }
+      ],
+      "question": "Who are your ideal clients? What do you offer first, and at what price? What have you done for clients before?",
+      "stale_after_days": 90
+    },
+    "G5": {
+      "title": "Investor outreach: the company, co-signers, confidentiality, banned claims",
+      "group": "G. Contact and outreach",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "send"
+      ],
+      "tracks": [
+        "leads:investors"
+      ],
+      "files": [
+        {
+          "path": "outreach/investors.md",
+          "section": "The raise"
+        }
+      ],
+      "question": "Which company is raising, and how much? Who else must approve outreach? What can't be said (terms, investors, numbers)?",
+      "stale_after_days": 60
+    },
+    "G6": {
+      "title": "Funding eligibility (grants and scholarships)",
+      "group": "G. Contact and outreach",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": [
+        "grants",
+        "scholarships"
+      ],
+      "files": [
+        {
+          "path": "profile/facts.md",
+          "section": "Eligibility"
+        }
+      ],
+      "question": "Which nationality or residency do you hold? What is your career stage and institution? Have you received awards before? What would the money pay for?",
+      "stale_after_days": 180
+    },
+    "H1": {
+      "title": "Mailboxes watched, spam read, trust rules",
+      "group": "H. Inbox, replies and meetings",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "Which mailbox should be watched for replies? May the spam folder be read too (links are never clicked)?",
+      "stale_after_days": 180
+    },
+    "H2": {
+      "title": "Reply rules (always reply, in the thread, attachments listed)",
+      "group": "H. Inbox, replies and meetings",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "None: method. Ships with the kit.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "H3": {
+      "title": "Interviews and meetings: availability, time zone, what not to discuss, briefs",
+      "group": "H. Inbox, replies and meetings",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/form-answers.md",
+          "section": "Meetings"
+        }
+      ],
+      "question": "When can you take calls? Is there anything you won't discuss in an interview? Do you want a written brief before each call?",
+      "stale_after_days": 90
+    },
+    "I1": {
+      "title": "Outcome log and post-mortems",
+      "group": "I. Learning",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "None: method. Ships with the kit.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "I2": {
+      "title": "Lessons, and how far they may apply themselves",
+      "group": "I. Learning",
+      "kind": "S",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "May the system adjust its own ranking on evidence, within limits you can veto? (Asked after about 20 outcomes.)",
+      "stale_after_days": 90
+    },
+    "I3": {
+      "title": "Corrections ledger and pre-flight checks",
+      "group": "I. Learning",
+      "kind": "M",
+      "tier": 3,
+      "status": "complete",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "None: method. Every correction becomes a check.",
+      "evidence": "Method: ships with the kit.",
+      "stale_after_days": 365
+    },
+    "J1": {
+      "title": "Approval level: what may happen without asking, what never may",
+      "group": "J. Autonomy and operations",
+      "kind": "S",
+      "tier": 2,
+      "status": "unknown",
+      "gate_met": false,
+      "blocks": [
+        "submit",
+        "send"
+      ],
+      "tracks": "all",
+      "files": [],
+      "question": "For now, you approve every submit and every send yourself. Is that right? (Standing permission for form submits is offered only after your first five approved sends, and only when the gate allows it.)",
+      "stale_after_days": 90
+    },
+    "J2": {
+      "title": "Volume and pace",
+      "group": "J. Autonomy and operations",
+      "kind": "S",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [
+        "submit"
+      ],
+      "tracks": "all",
+      "files": [],
+      "question": "How many applications or messages a day feels right?",
+      "stale_after_days": 30
+    },
+    "J3": {
+      "title": "Manual or scheduled mode, quiet hours",
+      "group": "J. Autonomy and operations",
+      "kind": "S",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "Runs start only when you ask: the kit installs no background jobs. Scheduled runs (background jobs on your Mac that start runs at set times) are yours to install later, if ever (ONBOARDING.md, \"Scheduled runs\"). Would you want them one day? Any hours to leave alone?",
+      "follow_ups": [
+        "Until you install scheduled runs yourself, the mode stays manual whatever the answer; a wish for them is noted, not acted on."
+      ],
+      "stale_after_days": 60
+    },
+    "J4": {
+      "title": "Machine, browser and tools",
+      "group": "J. Autonomy and operations",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "Which browser has the Claude extension installed (Chrome, Brave, Edge, Arc)? Is your computer a Mac, and can it stay awake for runs?",
+      "stale_after_days": 180
+    },
+    "J5": {
+      "title": "Reports and notifications",
+      "group": "J. Autonomy and operations",
+      "kind": "S",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "One summary a day, or a notification for each send? As a file, a web page or in chat?",
+      "stale_after_days": 180
+    },
+    "J6": {
+      "title": "Money for tools, and consent to what is read",
+      "group": "J. Autonomy and operations",
+      "kind": "P",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [
+        {
+          "path": "profile/CLAUDE.personal.md",
+          "section": "Consent"
+        }
+      ],
+      "question": "Here is what the system reads (your mail, your signed-in browser, your files). Which of these do you allow? Are you willing to pay for anything (premium boards, premium networking accounts)?",
+      "stale_after_days": 180
+    },
+    "J7": {
+      "title": "How they like to be asked",
+      "group": "J. Autonomy and operations",
+      "kind": "S",
+      "tier": 3,
+      "status": "unknown",
+      "blocks": [],
+      "tracks": "all",
+      "files": [],
+      "question": "How many questions a day suits you: steady (3 a day), fewer (1 a day), or 'ask me more' sessions whenever you like?",
+      "stale_after_days": 180
+    }
+  }
+}

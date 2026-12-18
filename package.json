@@ -1,0 +1,49 @@
+{
+  "name": "grind",
+  "version": "0.8.0-oss.0",
+  "private": true,
+  "type": "module",
+  "description": "Grind source edition for job searches, outreach and application review.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "grind": "kit/bin/outreach-kit.mjs",
+    "outreach-kit": "kit/bin/outreach-kit.mjs"
+  },
+  "scripts": {
+    "setup": "node kit/bin/outreach-kit.mjs --here",
+    "onboard": "node kit/onboarding/onboard.mjs --workspace .",
+    "gate": "node kit/gate/gate.mjs --workspace .",
+    "coverage": "node scripts/coverage.mjs",
+    "leads": "node kit/tracks/leads/leads.mjs --workspace .",
+    "runs": "node kit/runs/runs.mjs",
+    "sites": "node kit/runs/sites.mjs",
+    "bookmarks": "node kit/runs/bookmarks.mjs",
+    "speech": "node kit/onboarding/speech.mjs",
+    "tracks-check": "node kit/tracks/check.mjs",
+    "test-persona": "node kit/tests/persona-test.mjs",
+    "build": "node resume/build.mjs",
+    "cv": "node resume/build.mjs",
+    "letter": "node resume/letter.mjs",
+    "stage": "node resume/stage.mjs",
+    "pay": "node resume/pay-check.mjs",
+    "find": "node skills/job-applications/scripts/find-jobs.mjs --days 28",
+    "discover": "node skills/job-applications/scripts/discover.mjs --days 28",
+    "prepare-ahead": "node skills/job-applications/scripts/prepare-ahead.mjs --workspace .",
+    "watch-marks": "python3 -I skills/job-applications/scripts/watch-marks.py",
+    "same": "node skills/job-applications/scripts/same-role.mjs",
+    "review": "node skills/job-applications/scripts/review.mjs",
+    "intake": "node skills/job-applications/scripts/intake.mjs",
+    "knockout": "node skills/job-applications/scripts/knockout-check.mjs --profile profile",
+    "lessons": "node skills/job-applications/scripts/auto-lessons.mjs",
+    "deck": "node skills/job-applications/scripts/russian-roulette.mjs",
+    "russian-roulette": "node skills/job-applications/scripts/russian-roulette.mjs",
+    "test": "node --test kit/tests/source.test.mjs skills/answer-board/scripts/tabs.test.mjs && npm run tracks-check && npm run test-persona -- --scan all && node skills/answer-board/scripts/once.test.mjs",
+    "board": "node skills/answer-board/scripts/serve.mjs --workspace . --port 18795"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
